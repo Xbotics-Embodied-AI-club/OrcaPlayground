@@ -92,6 +92,7 @@ def main() -> None:
         navigation=config.navigation,
         limits=config.command_limits,
         visual=config.visual_avoidance,
+        goal_xy_world=goal_xy,
     )
     print("[INFO] 运行 Demo：G1 绿色桌子定点导航与视觉避障")
     print(f"[INFO] 场景布局文件: {args.layout}")

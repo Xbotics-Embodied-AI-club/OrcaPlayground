@@ -194,6 +194,14 @@ class VisualAvoidanceConfig:
     slow_risk_fraction: float = 0.10
     clear_risk_fraction: float = 0.08
     clear_side_margin: float = 0.005
+    # 绕行方向："right" 或 "left"，固定一侧避免左右摇摆。
+    avoidance_side: str = "right"
+    # 紧贴绿桌区域的绕行 Waypoint 参数（默认按 green_table.json 桌心 (4.69, -5.00)）。
+    table_center_xy: tuple[float, float] = (4.69, -5.00)
+    detour_lateral_offset_m: float = 1.40
+    detour_entry_y_offset_m: float = -0.80
+    detour_exit_y_offset_m: float = 1.00
+    waypoint_reach_radius_m: float = 0.25
     turn_forward_mps: float = 0.08
     avoidance_yaw_rate_rps: float = 0.50
     # 清晰确认与回归目标的时间均基于连续更新的 RGB 和仿真时间。
@@ -220,8 +228,18 @@ class VisualAvoidanceConfig:
             raise ValueError("risk fractions must be in [0, 1]")
         if not self.clear_risk_fraction < self.slow_risk_fraction:
             raise ValueError("risk thresholds must be strictly increasing")
+        if self.avoidance_side not in ("left", "right"):
+            raise ValueError("avoidance_side must be 'left' or 'right'")
         if self.clear_side_margin < 0.0:
             raise ValueError("clear_side_margin must be non-negative")
+        if len(self.table_center_xy) != 2 or not all(math.isfinite(v) for v in self.table_center_xy):
+            raise ValueError("table_center_xy must contain two finite coordinates")
+        if not math.isfinite(self.detour_lateral_offset_m) or self.detour_lateral_offset_m <= 0.0:
+            raise ValueError("detour_lateral_offset_m must be positive and finite")
+        if not all(math.isfinite(v) for v in (self.detour_entry_y_offset_m, self.detour_exit_y_offset_m)):
+            raise ValueError("detour y offsets must be finite")
+        if not math.isfinite(self.waypoint_reach_radius_m) or self.waypoint_reach_radius_m <= 0.0:
+            raise ValueError("waypoint_reach_radius_m must be positive and finite")
         velocities = (
             self.turn_forward_mps,
             self.avoidance_yaw_rate_rps,
