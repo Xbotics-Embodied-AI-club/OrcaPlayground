@@ -107,8 +107,8 @@
 **① 克隆本仓库并安装 Python 依赖**
 
 ```bash
-# 1. 克隆本仓库对应分支并进入根目录
-git clone -b handoff/medication-sorting https://github.com/JasonZhw/OrcaPlayground.git
+# 1. 克隆本仓库药品分拣分支并进入根目录
+git clone -b feature/medication-sorting https://github.com/Xbotics-Embodied-AI-club/OrcaPlayground.git
 cd OrcaPlayground
 
 # 2. 安装项目运行依赖（以下两种方式任选其一即可）
